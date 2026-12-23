@@ -1,117 +1,180 @@
-# Neovim Keybinds Documentation
+# Neovim Configuration
 
-This document provides a simple and organized overview of all the custom keybinds defined in my Neovim configuration.
+> This repository is a fork of [tonybanters/nvim](https://github.com/tonybanters/nvim), customized for my personal workflow.
+
+**Leader key:** `<Space>`
+
+---
 
 ## General Keybinds
 
-| Mode | Key             | Action                                                                                      |
-|------|-----------------|---------------------------------------------------------------------------------------------|
-| `n`  | `<leader>cd`    | Open Ex mode (`:Ex`)                                                                        |
-| `n`  | `J`             | Join lines while keeping the cursor in place                                                |
-| `n`  | `<C-d>`         | Scroll half-page down and keep the cursor centered                                          |
-| `n`  | `<C-u>`         | Scroll half-page up and keep the cursor centered                                            |
-| `n`  | `n`             | Move to next search result and keep it centered                                             |
-| `n`  | `N`             | Move to previous search result and keep it centered                                         |
-| `n`  | `Q`             | Disable Ex mode                                                                             |
-| `n`  | `<C-k>`         | Jump to next quickfix entry and keep it centered                                            |
-| `n`  | `<C-j>`         | Jump to previous quickfix entry and keep it centered                                        |
-| `n`  | `<leader>k`     | Jump to next location entry and keep it centered                                            |
-| `n`  | `<leader>j`     | Jump to previous location entry and keep it centered                                        |
-| `i`  | `<C-c>`         | Exit insert mode (acts like `Esc`)                                                          |
-| `n`  | `<leader>x`     | Make current file executable (`chmod +x`)                                                   |
-| `n`  | `<leader>u`     | Toggle Undotree                                                                             |
-| `n`  | `<leader>rl`    | Reload the Neovim config (`~/.config/nvim/init.lua`)                                        |
-| `n`  | `<leader><leader>` | Source the current file (`:so`)                                                          |
+Defined in `lua/config/keybinds.lua`.
+
+| Mode     | Key          | Action                                                                   |
+|----------|--------------|--------------------------------------------------------------------------|
+| `n`      | `<leader>pv` | Open netrw file explorer (`:Ex`)                                         |
+| `n`      | `J`          | Join lines while keeping the cursor in place                             |
+| `n`      | `<C-d>`      | Scroll half-page down and center cursor                                  |
+| `n`      | `<C-u>`      | Scroll half-page up and center cursor                                    |
+| `n`      | `n`          | Jump to next search match and center cursor                              |
+| `n`      | `N`          | Jump to previous search match and center cursor                          |
+| `n`      | `Q`          | Disabled (no-op for Ex mode)                                             |
+| `i`      | `jj`         | Exit insert mode (`<Esc>`)                                               |
+| `n`      | `<leader>s`  | Search and replace word under cursor on the current line                 |
+| `n`      | `<leader>x`  | Make current file executable (`chmod +x`)                                |
+| `n`, `v` | `<leader>d`  | Delete into the black-hole register (without overwriting clipboard)      |
+| `n`, `v` | `<leader>y`  | Yank into system clipboard via OSC52 (`vim-oscyank`, works over SSH)     |
+| `n`      | `<leader>rl` | Reload Neovim config (`~/.config/nvim/init.lua`)                         |
+| `n`      | `<leader>u`  | Toggle Undotree                                                          |
+| `n`      | `<leader>so` | Source the current file (`:so`)                                          |
 
 ---
 
-## Visual Mode Keybinds
+## Visual Mode & Text Objects
 
-| Mode | Key             | Action                                                                                      |
-|------|-----------------|---------------------------------------------------------------------------------------------|
-| `v`  | `J`             | Move selected block down                                                                    |
-| `v`  | `K`             | Move selected block up                                                                      |
-| `x`  | `<leader>p`     | Paste without overwriting clipboard                                                         |
-| `v`  | `<leader>y`     | Yank into system clipboard (even on SSH)                                                    |
+Defined in `lua/config/keybinds.lua` and `plugin/tonysitter.lua`.
 
----
-
-## Linting and Formatting
-
-| Mode | Key             | Action                                                                                      |
-|------|-----------------|---------------------------------------------------------------------------------------------|
-| `n`  | `<leader>cc`    | Run `php-cs-fixer` to lint and format PHP files                                             |
-| `n`  | `<F3>`          | Format code (`LSP`)                                                                         |
+| Mode     | Key          | Action                                                  |
+|----------|--------------|---------------------------------------------------------|
+| `v`      | `J`          | Move selected lines down and re-indent                  |
+| `v`      | `K`          | Move selected lines up and re-indent                    |
+| `x`      | `<leader>p`  | Paste over selection without overwriting clipboard      |
+| `x`, `o` | `af`         | Select around function (Treesitter text object)         |
+| `x`, `o` | `if`         | Select inside function (Treesitter text object)         |
 
 ---
 
-## Telescope Keybinds
+## Telescope
 
-| Mode | Key             | Action                                                                                      |
-|------|-----------------|---------------------------------------------------------------------------------------------|
-| `n`  | `<leader>ff`    | Find files                                                                                  |
-| `n`  | `<leader>fg`    | Find git-tracked files                                                                      |
-| `n`  | `<leader>fo`    | Open recent files                                                                           |
-| `n`  | `<leader>fq`    | Open quickfix list                                                                          |
-| `n`  | `<leader>fh`    | Open help tags                                                                              |
-| `n`  | `<leader>fb`    | Open buffer list                                                                            |
-| `n`  | `<leader>fs`    | Grep current string                                                                         |
-| `n`  | `<leader>fc`    | Grep instances of the current file name without the extension                               |
-| `n`  | `<leader>fi`    | Find files in Neovim configuration directory (`~/.config/nvim/`)                            |
+Defined in `after/plugin/telescope.lua`.
 
----
+| Mode | Key          | Action                                                              |
+|------|--------------|---------------------------------------------------------------------|
+| `n`  | `<leader>ff` | Find files                                                          |
+| `n`  | `<leader>fo` | Open recently opened files (`oldfiles`)                             |
+| `n`  | `<leader>fq` | Open quickfix list                                                  |
+| `n`  | `<leader>fh` | Search Neovim help tags                                             |
+| `n`  | `<leader>fm` | Search man pages (all sections)                                     |
+| `n`  | `<leader>fb` | List open buffers                                                   |
+| `n`  | `<leader>fg` | Prompt for a string and grep across project                         |
+| `n`  | `<leader>fc` | Grep occurrences of the current file's name (without extension)     |
+| `n`  | `<leader>fs` | Grep for the word under the cursor                                  |
+| `n`  | `<leader>fi` | Find files in Neovim config directory (`~/.config/nvim/`)           |
 
-## Harpoon Integration
+**Inside Telescope prompt (insert mode):**
 
-| Mode | Key             | Action                                                                                      |
-|------|-----------------|---------------------------------------------------------------------------------------------|
-| `n`  | `<leader>a`     | Add current file to Harpoon list                                                            |
-| `n`  | `<C-e>`         | Toggle Harpoon quick menu                                                                   |
-| `n`  | `<leader>fl`    | Open Harpoon window with Telescope                                                          |
-| `n`  | `<C-p>`         | Go to previous Harpoon mark                                                                 |
-| `n`  | `<C-n>`         | Go to next Harpoon mark                                                                     |
-
----
-
-## LSP Keybinds
-
-| Mode      | Key        | Action                                                                                      |
-|-----------|------------|---------------------------------------------------------------------------------------------|
-| `n`       | `K`        | Show hover information                                                                      |
-| `n`       | `gd`       | Go to definition                                                                            |
-| `n`       | `gD`       | Go to declaration                                                                           |
-| `n`       | `gi`       | Go to implementation                                                                        |
-| `n`       | `go`       | Go to type definition                                                                       |
-| `n`       | `gr`       | Show references                                                                             |
-| `n`       | `gs`       | Show signature help                                                                         |
-| `n`       | `gl`       | Show diagnostics in a floating window                                                       |
-| `n`       | `<F2>`     | Rename symbol                                                                               |
-| `n`, `x`  | `<F3>`     | Format code asynchronously                                                                 |
-| `n`       | `<F4>`     | Show code actions                                                                           |
+| Mode | Key     | Action                                              |
+|------|---------|-----------------------------------------------------|
+| `i`  | `<C-k>` | Move to previous result                             |
+| `i`  | `<C-j>` | Move to next result                                 |
+| `i`  | `<C-q>` | Send selected/all results to quickfix list and open |
 
 ---
 
-## Miscellaneous
+## Harpoon
 
-| Mode | Key             | Action                                                                                      |
-|------|-----------------|---------------------------------------------------------------------------------------------|
-| `n`  | `<leader>dg`    | Run `DogeGenerate` (comment documentation generation)                                       |
-| `n`  | `<leader>s`     | Replace all instances of the word under the cursor on the current line                      |
+Defined in `after/plugin/harpoon.lua`.
+
+| Mode | Key          | Action                                       |
+|------|--------------|----------------------------------------------|
+| `n`  | `<leader>a`  | Add current file to Harpoon list             |
+| `n`  | `<C-e>`      | Toggle Harpoon quick menu                    |
+| `n`  | `<C-p>`      | Jump to previous Harpoon mark                |
+| `n`  | `<C-n>`      | Jump to next Harpoon mark                    |
+| `n`  | `<leader>fl` | Open Harpoon working list in Telescope       |
 
 ---
 
-# LSP servers:
+## Completion (`nvim-cmp`)
 
-I am migrating my lsp config to /lua/plugins/lsp.lua because nvim v0.11 allows a very minimal debloated way to setup language server protocols. 
+Defined in `after/plugin/completion.lua`.
 
-Below is a running list of what and how to install the lsp's that are going to be configured in this build. I will avoid mason for now because I think its better to have full control over your system, and not outsource it to mason. Just uncommonet `return {` in /plugins/lsp.lua from the original lspconfig if you want to go that route.
+| Mode     | Key         | Action                                                   |
+|----------|-------------|----------------------------------------------------------|
+| `i`      | `<CR>`      | Confirm selected completion item                         |
+| `i`      | `<C-e>`     | Abort completion menu                                    |
+| `i`      | `<C-Space>` | Manually trigger completion menu                         |
+| `i`      | `<C-n>`     | Select next completion item                              |
+| `i`      | `<C-p>`     | Select previous completion item                          |
+| `i`      | `<C-f>`     | Scroll completion documentation down                     |
+| `i`      | `<C-u>`     | Scroll completion documentation up                       |
+| `i`, `s` | `<Tab>`     | Select next completion item (or fallback to `<Tab>`)     |
+| `i`, `s` | `<S-Tab>`   | Select previous completion item                          |
 
-1. { lua-language-server } 
-  - refer to distro ( pacman -Ss lua-language-server )
-2. { css-language-server --studio, html-language-server }
-  - npm install -g vscode-langservers-extracted
-3. { intelephense }
-  - npm install -g intelephense
-4. { typescript-language-server }
-  - npm install -g typescript-language-server typescript
+---
 
+## LSP
+
+Defined in `plugin/lsp.lua` (buffer-local, active when an LSP attaches).
+
+| Mode     | Key    | Action                                                                           |
+|----------|--------|----------------------------------------------------------------------------------|
+| `n`      | `K`    | Show hover documentation                                                         |
+| `n`      | `gd`   | Go to definition *(for `phpls` views, also resolves variables from `/controllers`)* |
+| `n`      | `gD`   | Go to declaration                                                                |
+| `n`      | `gi`   | Go to implementation                                                             |
+| `n`      | `go`   | Go to type definition                                                            |
+| `n`      | `gr`   | Show references *(for `phpls` views, also searches `/controllers` and `/views`)* |
+| `n`      | `gs`   | Show signature help                                                              |
+| `n`      | `gl`   | Show diagnostics in a floating window                                            |
+| `n`      | `<F2>` | Rename symbol                                                                    |
+| `n`, `x` | `<F3>` | Format buffer/selection asynchronously                                           |
+| `n`      | `<F4>` | Show code actions                                                                |
+
+---
+
+## Floating Terminal
+
+Defined in `plugin/flterm.lua`.
+
+| Mode | Key          | Action                                    |
+|------|--------------|-------------------------------------------|
+| `n`  | `<leader>ft` | Toggle floating terminal (`:Flterm`)      |
+| `t`  | `<Esc><Esc>` | Exit terminal mode (`<C-\><C-n>`)         |
+
+---
+
+## Sticky Context Header
+
+Defined in `plugin/tonycontext.lua`.
+
+| Mode | Key          | Action                      |
+|------|--------------|-----------------------------|
+| `n`  | `<leader>th` | Hide sticky context header  |
+| `n`  | `<leader>tu` | Unhide sticky context header|
+
+---
+
+## Utilities
+
+Defined in `plugin/docgen.lua` and `plugin/quickformat.lua`.
+
+| Mode | Key          | Action                                                                    |
+|------|--------------|---------------------------------------------------------------------------|
+| `n`  | `<leader>dg` | Generate doc comment for function on current line (C/C++, Go, Rust, Python) |
+| `n`  | `<leader>qq` | Reformat comma-separated content inside parentheses onto multiple lines   |
+
+---
+
+## LSP Servers
+
+LSP servers are configured natively in `plugin/lsp.lua` via `vim.lsp.config` and `vim.lsp.enable` (no Mason required—install whichever servers you need via your system package manager or language toolchain):
+
+- **Lua:** `lua-language-server` (`luals`)
+- **CSS / SCSS / Less:** `vscode-css-language-server` (`cssls`)
+- **JSON / JSONC:** `vscode-json-languageserver` (`jsonls`)
+- **PHP:** `intelephense` (`phpls`)
+- **JavaScript / TypeScript:** `typescript-language-server` (`ts_ls`)
+- **Python:** `basedpyright-langserver` (`basedpyright`), `ruff` (`ruff`)
+- **C / C++:** `clangd`
+- **Rust:** `rust-analyzer` (`rust_analyzer`)
+- **Go / Templ:** `gopls`, `templ`
+- **Zig:** `zls`
+- **Odin:** `ols`
+- **C3:** `c3lsp`
+- **D:** `serve-d` (`serve_d`)
+- **Nix:** `nixd`
+- **Haskell:** `haskell-language-server-wrapper` (`hls`)
+- **Racket / Scheme:** `racket-langserver` (`racket_langserver`)
+- **Markdown:** `marksman`
+- **SQL:** `sqls`

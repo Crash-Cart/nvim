@@ -357,6 +357,47 @@ vim.lsp.config['templ'] = {
     capabilities = caps,
 }
 
+vim.lsp.config['basedpyright'] = {
+    cmd = { 'basedpyright-langserver', '--stdio' },
+    filetypes = { 'python' },
+    root_markers = { 'pyproject.toml', 'setup.py', 'setup.cfg', 'requirements.txt', 'Pipfile', 'pyrightconfig.json', '.git' },
+    capabilities = caps,
+    settings = {
+        basedpyright = {
+            analysis = {
+                autoSearchPaths = true,
+                useLibraryCodeForTypes = true,
+                diagnosticMode = 'openFilesOnly',
+            },
+        },
+    },
+}
+
+vim.lsp.config['ruff'] = {
+    cmd = { 'ruff', 'server' },
+    filetypes = { 'python' },
+    root_markers = { 'pyproject.toml', 'ruff.toml', '.ruff.toml', '.git' },
+    capabilities = caps,
+    on_attach = function(client)
+        -- Let basedpyright handle hover docs so K doesn't show duplicate popups
+        client.server_capabilities.hoverProvider = false
+    end,
+}
+
+vim.lsp.config['marksman'] = {
+    cmd = { 'marksman', 'server' },
+    filetypes = { 'markdown', 'markdown.mdx' },
+    root_markers = { '.marksman.toml', '.git' },
+    capabilities = caps,
+}
+
+vim.lsp.config['sqls'] = {
+    cmd = { 'sqls' },
+    filetypes = { 'sql', 'mysql' },
+    root_markers = { 'config.yml', '.git' },
+    capabilities = caps,
+}
+
 vim.filetype.add({
     extension = {
         h = 'c',
