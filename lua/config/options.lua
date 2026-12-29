@@ -12,6 +12,12 @@ set.softtabstop = 2
 set.autoindent = true
 set.expandtab = true
 
+-- wordwrapping 
+vim.opt.wrap = true
+vim.opt.linebreak = true          -- break at words, not mid-word
+vim.opt.showbreak = '↪ '          -- visual indicator on wrapped lines
+vim.opt.textwidth = 0             -- no automatic hard wrapping   
+
 -- search settings
 set.ignorecase = true
 set.smartcase = true
